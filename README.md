@@ -11,3 +11,6 @@ Kept separate from `ascribd-ai-proxy` (dashboard.ascribd.ai) because that projec
 
 ## Page (9 Oct 2026)
 Deliberately minimal: "Get Ascribd.", three proof points, two testimonials and a Find out more form. Nothing on the page describes how the platform works. The live signals panel and `api/signals.js` were removed; the Make scenario Site Signals Feed (7665105) no longer feeds anything.
+
+## Page (18 Nov 2026)
+Messaging brought in from the 18 Nov outreach: hero tag "The intelligence-led PR platform. Big PR outcomes, without the big PR budget."; a "Put yourself in the conversation." section (no timesheets, no retainers, 24/7 monitoring, pitches checked against senior PR team standards); the form now offers a free share-of-voice read ("See where you stand.", button "Get my free read"). Form endpoint and Leads fields unchanged.

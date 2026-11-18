@@ -12,13 +12,13 @@
 <meta property="og:site_name" content="Ascribd">
 <meta property="og:url" content="https://www.ascribd.ai/">
 <meta property="og:title" content="Get Ascribd: the PR intelligence platform">
-<meta property="og:description" content="The public relations intelligence platform.">
+<meta property="og:description" content="The intelligence-led PR platform. Big PR outcomes, without the big PR budget.">
 <meta property="og:image" content="https://www.ascribd.ai/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Get Ascribd: the PR intelligence platform">
-<meta name="twitter:description" content="The public relations intelligence platform.">
+<meta name="twitter:description" content="The intelligence-led PR platform. Big PR outcomes, without the big PR budget.">
 <meta name="twitter:image" content="https://www.ascribd.ai/assets/og.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -91,6 +91,13 @@
   .hero .tag b { color: var(--text); font-weight: 600; letter-spacing: .02em; }
   .hero .cta { margin-top: clamp(16px, 3.6vh, 40px); }
 
+  /* Positioning */
+  .pitch { padding: clamp(56px, 9vw, 104px) 0 clamp(48px, 7vw, 88px); }
+  .pitch .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .pitch h2 { margin: 0; font-size: clamp(34px, 4vw, 48px); line-height: 1.05; font-weight: 600; letter-spacing: -0.03em; }
+  .pitch p { margin: 0; max-width: 56ch; color: var(--muted); font-size: 17px; line-height: 1.6; }
+  .pitch p.lead { color: var(--text); font-size: clamp(20px, 1.9vw, 24px); line-height: 1.45; letter-spacing: -0.005em; margin-bottom: 20px; }
+
   /* Proof points */
   .proof { }
   .proof ul { border-top: 1px solid var(--line); }
@@ -147,7 +154,7 @@
     .proof ul { grid-template-columns: 1fr; }
     .proof li, .proof li + li { padding: 32px 0; border-left: 0; }
     .proof li + li { border-top: 1px solid var(--line); }
-    .quotes .grid, .more .wrap { grid-template-columns: 1fr; }
+    .quotes .grid, .more .wrap, .pitch .wrap { grid-template-columns: 1fr; }
   }
   @media (max-width: 560px) {
     form { grid-template-columns: 1fr; }
@@ -164,7 +171,7 @@
     <a class="logo" href="/" aria-label="Ascribd home"><img src="assets/wordmark-white.png" alt="Ascribd, the PR intelligence platform" width="783" height="189"></a>
     <nav aria-label="Main">
       <a class="plain" href="https://dashboard.ascribd.ai/signin">Sign in</a>
-      <a class="btn btn-primary btn-small" href="#more">Find out more</a>
+      <a class="btn btn-primary btn-small" href="#more">Free read</a>
     </nav>
   </div>
 </header>
@@ -172,13 +179,23 @@
   <section class="hero" aria-labelledby="hero-h">
     <div class="wrap">
       <h1 id="hero-h">Get Ascribd.</h1>
-      <p class="tag"><b>THE</b> public relations intelligence platform.</p>
-      <div class="cta"><a class="btn btn-primary" href="#more">Find out more</a></div>
+      <p class="tag">The <b>intelligence-led PR platform.</b> Big PR outcomes, without the big PR budget.</p>
+      <div class="cta"><a class="btn btn-primary" href="#more">Get your free read</a></div>
     </div>
   </section>
 </div>
 
 <main id="main" class="scroller" tabindex="-1">
+
+  <section class="pitch" aria-labelledby="pitch-h">
+    <div class="wrap">
+      <h2 id="pitch-h">Put yourself in the conversation.</h2>
+      <div class="pitch-copy">
+        <p class="lead">No timesheets, no retainers. Just 24/7 monitoring of the news, competitors, policy, socials and AI answers that matter to you, plus the tools to step in and shape the story.</p>
+        <p>Every pitch is checked against standards set by our senior PR team, and we measure what lands, in the press and in AI answers.</p>
+      </div>
+    </div>
+  </section>
 
   <section class="proof" aria-labelledby="proof-h">
     <div class="wrap">
@@ -219,8 +236,8 @@
   <section class="more" id="more" aria-labelledby="more-h">
     <div class="wrap">
       <div class="copy">
-        <h2 id="more-h">Find out more.</h2>
-        <p>Leave your details and we’ll be in touch.</p>
+        <h2 id="more-h">See where you stand.</h2>
+        <p>Leave your details and we’ll send you a free share-of-voice read: who journalists and AI assistants name in your sector, and where you could step in. No obligation, and it’s yours to keep.</p>
         <p class="for">For in-house communications and PR teams in financial services, fintech, insurance, legal and professional services.</p>
       </div>
       <div id="form-area">
@@ -243,7 +260,7 @@
           </div>
           <p class="status" id="form-status" role="status" aria-live="polite"></p>
           <div class="form-foot">
-            <button class="btn btn-primary" type="submit" id="f-submit">Get in touch</button>
+            <button class="btn btn-primary" type="submit" id="f-submit">Get my free read</button>
             <small>We’ll only use these details to reply to you.</small>
           </div>
         </form>
@@ -284,7 +301,7 @@
       }).then(function (r) {
         if (!r.ok) throw new Error(r.status);
         var area = document.getElementById('form-area');
-        area.innerHTML = '<div class="done" tabindex="-1"><h3>Thanks, ' + name.replace(/[<>&"]/g, '') + '.</h3><p>We’ll be in touch shortly.</p></div>';
+        area.innerHTML = '<div class="done" tabindex="-1"><h3>Thanks, ' + name.replace(/[<>&"]/g, '') + '.</h3><p>We’ll be in touch shortly with your free share-of-voice read.</p></div>';
         area.firstChild.focus();
       }).catch(function () {
         button.disabled = false;
