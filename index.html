@@ -110,7 +110,14 @@
   .pitch .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
   .pitch h2 { color: var(--navy); }
   .pitch p { margin: 0; max-width: 56ch; color: var(--ink); font-size: 17px; line-height: 1.6; }
-  .pitch p.lead { font-size: clamp(20px, 1.9vw, 24px); line-height: 1.45; margin-bottom: 20px; font-weight: 500; }
+  .pitch h2 { text-wrap: balance; }
+  .pitch p.lead { font-size: clamp(21px, 2vw, 26px); line-height: 1.4; margin-bottom: 28px; font-weight: 600; color: var(--navy); letter-spacing: -0.01em; }
+  .pitch .ticks { list-style: none; margin: 0 0 32px; padding: 0; display: grid; gap: 14px; }
+  .pitch .ticks li { position: relative; text-wrap: pretty; padding-left: 40px; font-size: 18px; line-height: 1.5; color: var(--ink); }
+  .pitch .ticks li::before { content: ""; position: absolute; left: 0; top: 2px; width: 26px; height: 26px; border-radius: 50%; background: var(--amber); }
+  .pitch .ticks li::after { content: ""; position: absolute; left: 9px; top: 8px; width: 6px; height: 11px; border: solid var(--navy); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+  .pitch .ticks b { color: var(--navy); }
+  .pitch p.built { margin: 0; padding: 4px 0 4px 20px; border-left: 4px solid var(--amber); font-size: 16px; line-height: 1.55; color: #3A4658; max-width: 52ch; }
 
   /* Proof points */
   .proof { padding-bottom: clamp(64px, 9vw, 104px); }
@@ -293,8 +300,13 @@
     <div class="wrap">
       <h2 id="pitch-h">Put yourself in the conversation.</h2>
       <div class="pitch-copy">
-        <p class="lead">No timesheets, no retainers. Just actionable PR intelligence and content, straight to your inbox and ready to pitch. Keep track of how AI describes you, and your competitors, follow the media, policy, socials and AI answers that matter to you, and take the action needed to shape the story. Get Ascribd.</p>
-        <p>A platform built by expert PR teams, where every pitch is checked, every piece of coverage measured and every media list built around you.</p>
+        <p class="lead">No timesheets, no retainers. Just actionable PR intelligence and content, straight to your inbox and ready to pitch.</p>
+        <ul class="ticks">
+          <li><b>Track</b> how AI describes you, and your competitors.</li>
+          <li><b>Follow</b> the media, policy, socials and AI answers that matter to you.</li>
+          <li><b>Act</b> to shape the story, with pitches and content ready to go.</li>
+        </ul>
+        <p class="built">A platform built by expert PR teams: every pitch checked, every piece of coverage measured, every media list built around you.</p>
       </div>
     </div>
   </section>
