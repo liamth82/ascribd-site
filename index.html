@@ -123,43 +123,53 @@
   .proof p { margin: 14px 0 0; max-width: 26ch; font-size: 17px; line-height: 1.45; color: var(--ink); font-weight: 500; }
   .proof p span { display: block; margin-top: 6px; font-size: 14px; color: #4A5568; font-weight: 400; }
 
-  /* Three points: mini product visuals */
-  .proof .pts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; border-top: 0; }
-  .proof .pt { padding: 0; border: 0; }
-  .proof .pt + .pt { padding: 0; border: 0; }
-  .proof .pt h3 { margin: 20px 0 0; font-size: 22px; line-height: 1.25; letter-spacing: -0.02em; color: var(--navy); max-width: 26ch; }
-  .viz { position: relative; height: 220px; background: var(--navy); border-radius: 4px; padding: 24px; color: #fff; overflow: hidden;
-    display: flex; flex-direction: column; justify-content: center; gap: 10px; font-size: 13px; letter-spacing: 0; }
-  .viz::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--amber); }
-  .viz-ai .bubble { border-radius: 10px; padding: 9px 12px; max-width: 88%; }
-  .viz-ai .q { align-self: flex-end; background: var(--amber); color: var(--navy); font-weight: 600; border-bottom-right-radius: 2px; }
-  .viz-ai .a { background: rgba(255,255,255,.1); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; border-bottom-left-radius: 2px; }
-  .viz-ai .ln { display: block; height: 7px; width: 100%; border-radius: 4px; background: rgba(255,255,255,.28); }
-  .viz-ai .ln.w40 { width: 34%; } .viz-ai .ln.w70 { width: 70%; }
-  .viz-ai .named { background: #fff; color: var(--navy); font-weight: 700; border-radius: 3px; padding: 2px 7px; box-shadow: 0 0 0 2px var(--amber); }
-  .viz-ai .trend { position: absolute; right: 20px; bottom: 18px; display: flex; align-items: center; gap: 8px; color: var(--amber); font-weight: 600; }
-  .viz-ai .trend svg { width: 72px; height: 26px; }
-  .viz-geo { gap: 14px; }
-  .viz-geo .cov { display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
-  .viz-geo .tagc { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-on-navy); }
-  .viz-geo .meter { display: grid; grid-template-columns: 52px 1fr 30px; align-items: center; gap: 10px; }
-  .viz-geo .lab { color: var(--muted-on-navy); font-weight: 600; }
-  .viz-geo .bar { height: 12px; border-radius: 6px; background: rgba(255,255,255,.12); overflow: hidden; }
-  .viz-geo .bar i { display: block; height: 100%; background: rgba(255,255,255,.45); border-radius: 6px; }
-  .viz-geo .geo .lab { color: var(--amber); }
-  .viz-geo .geo .bar i { background: var(--amber); }
-  .viz-geo .meter b { font-family: var(--display); font-size: 22px; font-weight: 900; color: var(--amber); }
-  .viz-geo .foot { color: var(--muted-on-navy); font-size: 12px; }
-  .viz-speed { gap: 0; align-items: flex-start; }
-  .viz-speed .chip { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 4px; font-weight: 700; }
-  .viz-speed .chip small { font-weight: 500; opacity: .7; margin-left: 6px; }
-  .viz-speed .alert { background: rgba(255,255,255,.1); }
-  .viz-speed .dotp { width: 8px; height: 8px; border-radius: 50%; background: #FF6B5B; box-shadow: 0 0 0 4px rgba(255,107,91,.25); }
-  .viz-speed .path { width: 2px; height: 34px; margin-left: 22px; background: repeating-linear-gradient(var(--amber) 0 5px, transparent 5px 10px); }
-  .viz-speed .pitch { background: var(--amber); color: var(--navy); margin-left: 24px; }
-  .viz-speed .clock { position: absolute; right: 20px; top: 20px; font-family: var(--display); font-weight: 900; font-size: 28px; color: var(--amber); letter-spacing: -0.03em; }
-  @media (max-width: 860px) { .proof .pts { grid-template-columns: 1fr; } .proof .pt + .pt { border-top: 0; padding-top: 12px; } }
-
+  /* Three points: dark feature cards */
+  .proof .pts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; border-top: 0; }
+  .proof .pts > li, .proof .pts > li + li { border: 0; }
+  .proof .pts > .card { position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: 440px; padding: 34px 30px 30px; border-radius: 18px;
+    background: radial-gradient(120% 80% at 0% 0%, #2A3A53 0%, rgba(42,58,83,0) 60%), linear-gradient(165deg, #1B2638 0%, #0E1521 100%);
+    color: #fff; box-shadow: 0 30px 60px -28px rgba(15,26,43,.55), 0 2px 0 rgba(255,255,255,.04) inset; }
+  .card .ico { width: 28px; height: 28px; margin-bottom: 18px; }
+  .card h3 { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(22px, 2vw, 27px); line-height: 1.18; letter-spacing: -0.02em; color: #fff; max-width: 15em; }
+  .card h3 em { font-style: normal; color: var(--amber); }
+  .card .panel { margin-top: auto; padding-top: 28px; position: relative; z-index: 1; font-size: 15px; }
+  /* AI card */
+  .panel.ai { display: flex; flex-direction: column; gap: 16px; padding-bottom: 56px; }
+  .panel.ai .ask { align-self: flex-end; white-space: nowrap; font-size: 14px; padding: 11px 16px; border-radius: 14px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.1); font-weight: 500; }
+  .panel.ai .ans { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 14px 10px; padding: 16px; border-radius: 16px;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); box-shadow: 0 0 40px -10px rgba(251,193,106,.35); }
+  .panel.ai .spark { width: 20px; height: 20px; filter: drop-shadow(0 0 6px rgba(251,193,106,.8)); }
+  .panel.ai .you { padding: 8px 16px; border-radius: 999px; background: #FFF6E4; color: var(--navy); font-weight: 700; box-shadow: 0 0 22px rgba(251,193,106,.55); white-space: nowrap; }
+  .panel.ai .lines { display: flex; flex-direction: column; gap: 8px; }
+  .panel.ai .lines i, .panel.ai .wide { display: block; height: 7px; border-radius: 4px; background: rgba(255,255,255,.22); }
+  .panel.ai .lines i.s { width: 70%; }
+  .panel.ai .wide { grid-column: 1 / -1; width: 75%; }
+  .card .glowline { position: absolute; left: 0; right: 0; bottom: 10px; width: 100%; height: 64px; filter: drop-shadow(0 0 6px rgba(251,193,106,.9)); }
+  .card .glowlab { position: absolute; right: 26px; bottom: 18px; color: var(--amber); font-weight: 700; font-size: 15px; z-index: 1; }
+  /* GEO card */
+  .panel.geo { margin-top: auto; padding: 22px; border-radius: 16px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.09); }
+  .panel.geo .row { display: flex; align-items: center; justify-content: space-between; }
+  .panel.geo .top { margin-bottom: 18px; }
+  .panel.geo .top span { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.65); }
+  .panel.geo .meter { display: grid; grid-template-columns: 52px 1fr 42px; gap: 12px; margin-bottom: 14px; }
+  .panel.geo .lab { color: rgba(255,255,255,.7); }
+  .panel.geo .track { height: 12px; border-radius: 6px; background: rgba(255,255,255,.1); overflow: hidden; }
+  .panel.geo .track i { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, rgba(255,255,255,.35), rgba(255,255,255,.55)); }
+  .panel.geo .g .lab { color: var(--amber); font-weight: 600; }
+  .panel.geo .g .track i { background: linear-gradient(90deg, #F2B456, #FFD48E); box-shadow: 0 0 14px rgba(251,193,106,.6); }
+  .panel.geo .num { font-family: var(--display); font-weight: 800; font-size: 26px; color: var(--amber); text-align: right; }
+  .panel.geo .cap { margin-top: 8px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.08); color: rgba(255,255,255,.6); }
+  /* Speed card */
+  .card .dial { position: absolute; top: 26px; right: 26px; width: 84px; height: 84px; opacity: .9; }
+  .card .dial + h3 { max-width: calc(100% - 92px); }
+  .panel.speed { margin-top: auto; padding: 22px; border-radius: 16px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); display: flex; flex-direction: column; align-items: flex-start; }
+  .panel.speed .alert { display: flex; align-items: center; gap: 12px; padding: 13px 18px; border-radius: 12px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.1); font-weight: 600; }
+  .panel.speed .dot { width: 10px; height: 10px; border-radius: 50%; background: #E5484D; box-shadow: 0 0 10px rgba(229,72,77,.8); }
+  .panel.speed .dash { width: 2px; height: 34px; margin-left: 22px; background: repeating-linear-gradient(var(--amber) 0 5px, transparent 5px 10px); }
+  .panel.speed .send { align-self: stretch; display: flex; align-items: center; gap: 12px; padding: 15px 18px; border-radius: 12px; font-weight: 700; color: var(--navy);
+    background: linear-gradient(90deg, #F5B85A, #FFD48E); box-shadow: 0 0 30px -4px rgba(251,193,106,.6); }
+  .panel.speed .send svg { width: 20px; height: 20px; flex: none; }
+  @media (max-width: 960px) { .proof .pts { grid-template-columns: 1fr; max-width: 520px; } .card { min-height: 0; } .card .panel { margin-top: 28px; } }
   /* By Rosely Group */
   .group { background: var(--amber); color: var(--navy); padding: clamp(64px, 9vw, 112px) 0; }
   .group .wrap { display: grid; grid-template-columns: auto 1fr; gap: clamp(28px, 5vw, 72px); align-items: start; }
@@ -293,35 +303,45 @@
     <div class="wrap">
       <h2 id="proof-h" class="sr">What PR teams get from Ascribd</h2>
       <ul class="pts">
-        <li class="pt">
-          <div class="viz viz-ai" aria-hidden="true">
-            <div class="bubble q">Who are the best firms for this?</div>
-            <div class="bubble a">
-              <span class="ln"></span>
-              <span class="named">Your business</span><span class="ln w40"></span>
-              <span class="ln w70"></span>
+        <li class="card">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.6 4.8 2.7 8 9.5 10.5-6.8 2.5-8.9 5.7-9.5 10.5-.6-4.8-2.7-8-9.5-10.5C9.3 9.5 11.4 6.3 12 1.5z" fill="#FBC16A"/></svg>
+          <h3>Increase AI visibility and shape how <em>your business</em> is described</h3>
+          <div class="panel ai" aria-hidden="true">
+            <div class="ask">Who are the best firms for this?</div>
+            <div class="ans">
+              <svg class="spark" viewBox="0 0 24 24"><path d="M12 1.5c.6 4.8 2.7 8 9.5 10.5-6.8 2.5-8.9 5.7-9.5 10.5-.6-4.8-2.7-8-9.5-10.5C9.3 9.5 11.4 6.3 12 1.5z" fill="#FBC16A"/></svg>
+              <span class="you">Your business</span>
+              <span class="lines"><i></i><i class="s"></i></span>
+              <i class="wide"></i>
             </div>
-            <div class="trend"><svg viewBox="0 0 90 32" fill="none"><path d="M2 28 C 18 26, 26 20, 38 18 S 60 10, 70 7 S 82 4, 88 3" stroke="#FBC16A" stroke-width="3" stroke-linecap="round"/></svg><span>AI visibility</span></div>
           </div>
-          <h3>Increase AI visibility and shape how your business is described</h3>
+          <svg class="glowline" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 116 C 120 112, 170 96, 230 70 S 330 22, 400 18" stroke="#FBC16A" stroke-width="2.5" fill="none"/></svg>
+          <span class="glowlab" aria-hidden="true">AI visibility</span>
         </li>
-        <li class="pt">
-          <div class="viz viz-geo" aria-hidden="true">
-            <div class="cov"><span class="pub">Trade title</span><span class="tagc">Coverage</span></div>
-            <div class="meter"><span class="lab">Reach</span><span class="bar"><i style="width:46%"></i></span></div>
-            <div class="meter geo"><span class="lab">GEO</span><span class="bar"><i style="width:88%"></i></span><b>88</b></div>
-            <div class="foot">How often AI cites this outlet</div>
+        <li class="card">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="14" width="5" height="8" rx="1" fill="#FBC16A"/><rect x="9.5" y="9" width="5" height="13" rx="1" fill="#FBC16A"/><rect x="17" y="3" width="5" height="19" rx="1" fill="#FBC16A"/></svg>
+          <h3>Measure PR not just by reach, <em>but by GEO</em></h3>
+          <div class="panel geo" aria-hidden="true">
+            <div class="row top"><b>Trade title</b><span>Coverage</span></div>
+            <div class="row meter"><span class="lab">Reach</span><span class="track"><i style="width:42%"></i></span><span class="num"></span></div>
+            <div class="row meter g"><span class="lab">GEO</span><span class="track"><i style="width:90%"></i></span><span class="num">88</span></div>
+            <div class="cap">How often AI cites this outlet</div>
           </div>
-          <h3>Measure PR not just by reach, but by GEO</h3>
         </li>
-        <li class="pt">
-          <div class="viz viz-speed" aria-hidden="true">
-            <div class="chip alert"><span class="dotp"></span>News alert</div>
-            <div class="path"></div>
-            <div class="chip pitch">Pitch ready to send</div>
-            <div class="clock">In minutes</div>
+        <li class="card">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 1 4 13.5h6.5L9 23l11-13.5h-6.8L13.5 1z" fill="#FBC16A"/></svg>
+          <svg class="dial" viewBox="0 0 120 120" aria-hidden="true">
+            <g stroke="#ffffff" stroke-opacity=".22" stroke-width="2">
+              <line x1="60" y1="4" x2="60" y2="14"/><line x1="88" y1="11.5" x2="83" y2="20.2"/><line x1="108.5" y1="32" x2="99.8" y2="37"/><line x1="116" y1="60" x2="106" y2="60"/><line x1="108.5" y1="88" x2="99.8" y2="83"/><line x1="88" y1="108.5" x2="83" y2="99.8"/><line x1="60" y1="116" x2="60" y2="106"/><line x1="32" y1="108.5" x2="37" y2="99.8"/><line x1="11.5" y1="88" x2="20.2" y2="83"/><line x1="4" y1="60" x2="14" y2="60"/><line x1="11.5" y1="32" x2="20.2" y2="37"/><line x1="32" y1="11.5" x2="37" y2="20.2"/>
+            </g>
+            <path d="M60 22 A38 38 0 0 1 98 60" stroke="#FBC16A" stroke-width="4" fill="none" stroke-linecap="round"/>
+          </svg>
+          <h3>From news alert to pitch <em>in minutes</em></h3>
+          <div class="panel speed" aria-hidden="true">
+            <div class="alert"><span class="dot"></span>News alert</div>
+            <div class="dash"></div>
+            <div class="send"><svg viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z" fill="none" stroke="#27374E" stroke-width="2" stroke-linejoin="round"/></svg>Pitch ready to send</div>
           </div>
-          <h3>From news alert to pitch in minutes</h3>
         </li>
       </ul>
     </div>
