@@ -178,7 +178,26 @@
   .panel.speed .send { align-self: stretch; display: flex; align-items: center; gap: 12px; padding: 15px 18px; border-radius: 12px; font-weight: 700; color: var(--navy);
     background: linear-gradient(90deg, #F5B85A, #FFD48E); box-shadow: 0 0 30px -4px rgba(251,193,106,.6); }
   .panel.speed .send svg { width: 20px; height: 20px; flex: none; }
-  @media (max-width: 960px) { .proof .pts { grid-template-columns: 1fr; max-width: 520px; } .card { min-height: 0; } .card .panel { margin-top: 28px; } }
+  /* Tablets and foldables: one card per row, text left and visual right */
+  @media (max-width: 1024px) and (min-width: 601px) {
+    .proof .pts { grid-template-columns: 1fr; gap: 24px; }
+    .proof .pts > .card { display: grid; grid-template-columns: 1fr 1.15fr; column-gap: 32px; align-items: center; min-height: 0; padding: 32px; }
+    .card .ico, .card h3 { grid-column: 1; }
+    .card h3 { align-self: start; font-size: 24px; }
+    .card .ico { align-self: end; }
+    .card .panel { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; padding-top: 0; }
+    .panel.ai { padding-bottom: 40px; }
+    .card .dial { display: none; }
+    .card .dial + h3 { max-width: none; }
+  }
+  .site-foot .part, .site-foot nav a { white-space: nowrap; }
+  @media (max-width: 860px) {
+    .group .mark { width: 56px; }
+    .site-foot .wrap { flex-wrap: wrap; row-gap: 14px; padding-top: 28px; padding-bottom: 28px; }
+    .site-foot .brand { flex: 1 1 100%; }
+  }
+  /* Phones: stacked */
+  @media (max-width: 600px) { .proof .pts { grid-template-columns: 1fr; } .proof .pts > .card { min-height: 0; padding: 28px 22px 24px; } .card .panel { margin-top: 28px; } }
   /* By Rosely Group */
   .group { background: var(--amber); color: var(--navy); padding: clamp(64px, 9vw, 112px) 0; }
   .group .wrap { display: grid; grid-template-columns: auto 1fr; gap: clamp(28px, 5vw, 72px); align-items: start; }
