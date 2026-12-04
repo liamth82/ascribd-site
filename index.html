@@ -89,8 +89,11 @@
 
   /* Hero */
   .hero { padding: clamp(20px, 6vh, 88px) 0 clamp(28px, 5vh, 56px); }
-  .hero h1 { margin: 0; font-weight: 900; font-size: min(15vw, 17vh, 176px); line-height: .9; letter-spacing: -0.05em; }
+  .hero h1 { margin: 0; font-weight: 900; font-size: min(11.6vw, 17vh, 132px); line-height: .95; letter-spacing: -0.05em; white-space: nowrap; }
   .hero h1 .dot { color: var(--amber); }
+  .hero h1 .get { color: var(--amber); }
+  .hero h1 .swap { display: inline-block; }
+  .hero h1 .word { display: inline-block; will-change: transform, opacity; }
   .lockup { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 20px; margin: clamp(14px, 2.6vh, 28px) 0 0; font-size: clamp(18px, 2.2vw, 28px); line-height: 1.2; }
   .lockup .by { font-weight: 600; color: var(--white); }
   .lockup .bar { width: 3px; height: 1.2em; background: var(--amber); }
@@ -209,7 +212,27 @@
 
   <section class="hero" aria-labelledby="hero-h">
     <div class="wrap">
-      <h1 id="hero-h">Get Ascribd<span class="dot">.</span></h1>
+      <h1 id="hero-h"><span class="sr">Get Ascribd.</span><span aria-hidden="true"><span class="get">Get</span> <span class="swap"><span class="word" id="hero-word">Ascribd</span><span class="dot">.</span></span></span></h1>
+      <script>
+        (function () {
+          var el = document.getElementById('hero-word');
+          if (!el || !el.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          var words = ['found', 'mentioned', 'seen', 'Ascribd'];
+          el.style.opacity = '0';
+          var hold = 900, dur = 380, i = 0;
+          function show() {
+            el.textContent = words[i];
+            el.animate([{ transform: 'translateX(-0.35em)', opacity: 0 }, { transform: 'none', opacity: 1 }],
+              { duration: dur, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'both' });
+            if (i === words.length - 1) return;
+            setTimeout(function () {
+              el.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateX(0.35em)', opacity: 0 }],
+                { duration: dur * 0.8, easing: 'ease-in', fill: 'both' }).onfinish = function () { i++; show(); };
+            }, hold);
+          }
+          setTimeout(show, 250);
+        })();
+      </script>
       <p class="lockup"><span class="by">by Rosely Group</span><span class="bar" aria-hidden="true"></span><span class="strap">PR Insights, Expertise and Action.</span></p>
       <p class="tag">The <b>intelligence-led PR platform</b>, built for intelligence-led search.</p>
       <div class="cta"><a class="btn btn-primary" href="#more">Get your free read</a></div>
