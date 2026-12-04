@@ -118,7 +118,7 @@
   .proof li + li { padding-left: 32px; border-left: 1px solid rgba(39,55,78,.25); }
   .proof .fig { display: block; height: 80px; font-family: var(--display); font-size: 72px; line-height: 1; font-weight: 900; letter-spacing: -0.05em; color: var(--navy); font-variant-numeric: lining-nums tabular-nums; }
   .proof .fig small { font-size: .38em; font-weight: 800; letter-spacing: -0.01em; color: var(--amber-ink); margin-left: 6px; }
-  .proof .fig svg { width: 132px; height: 64px; }
+  .proof .fig svg { width: 132px; height: 64px; letter-spacing: 0; }
   .proof p { margin: 14px 0 0; max-width: 26ch; font-size: 17px; line-height: 1.45; color: var(--ink); font-weight: 500; }
   .proof p span { display: block; margin-top: 6px; font-size: 14px; color: #4A5568; font-weight: 400; }
 
@@ -257,16 +257,33 @@
       <h2 id="proof-h" class="sr">What PR teams get from Ascribd</h2>
       <ul>
         <li>
-          <span class="fig">+18<small>%</small></span>
-          <p>more earned media opportunities within three months<span>Average</span></p>
+          <span class="fig" aria-hidden="true"><svg viewBox="0 0 132 64" fill="none">
+            <path d="M2 60 H130" stroke="#27374E" stroke-opacity=".25" stroke-width="2"/>
+            <path d="M4 54 C 26 50, 36 42, 54 40 S 84 28, 98 20 S 118 8, 126 6" stroke="#B45309" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="126" cy="6" r="5" fill="#B45309"/>
+          </svg></span>
+          <p>Increase AI visibility and shape how your business is described</p>
         </li>
         <li>
-          <span class="fig">8<small>hours</small></span>
-          <p>saved per client, every week<span>Average</span></p>
+          <span class="fig" aria-hidden="true"><svg viewBox="0 0 132 64" fill="none">
+            <path d="M2 62 H130" stroke="#27374E" stroke-opacity=".25" stroke-width="2"/>
+            <rect x="10" y="30" width="30" height="31" fill="#27374E" fill-opacity=".3"/>
+            <rect x="48" y="8" width="30" height="53" fill="#B45309"/>
+            <text x="25" y="24" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="600" letter-spacing="0.5" fill="#27374E">REACH</text>
+            <text x="63" y="22" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="0.5" fill="#FFFFFF">GEO</text>
+          </svg></span>
+          <p>Measure PR not just by reach, but by GEO</p>
         </li>
         <li>
-          <span class="fig" aria-hidden="true"><svg viewBox="0 0 132 64" fill="none"><path d="M2 58 C 26 54, 34 44, 52 42 S 82 30, 96 22 S 120 8, 130 4" stroke="#B45309" stroke-width="3" stroke-linecap="round"/></svg></span>
-          <p>Growing AI visibility and share of voice</p>
+          <span class="fig" aria-hidden="true"><svg viewBox="0 0 132 64" fill="none">
+            <circle cx="16" cy="32" r="13" stroke="#27374E" stroke-width="3"/>
+            <path d="M16 25 V33" stroke="#27374E" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="16" cy="38.5" r="2" fill="#27374E"/>
+            <path d="M34 32 H84" stroke="#B45309" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+            <path d="M92 32 L126 16 L114 50 L106 37 Z" fill="#B45309"/>
+            <path d="M106 37 L126 16" stroke="#FFFFFF" stroke-width="2"/>
+          </svg></span>
+          <p>From news alert to pitch in minutes</p>
         </li>
       </ul>
     </div>
