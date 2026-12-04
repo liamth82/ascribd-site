@@ -89,14 +89,15 @@
 
   /* Hero */
   .hero { padding: clamp(20px, 6vh, 88px) 0 clamp(28px, 5vh, 56px); }
-  .hero h1 { margin: 0; font-weight: 900; font-size: min(11.6vw, 17vh, 132px); line-height: .95; letter-spacing: -0.05em; white-space: nowrap; }
+  .hero h1 { margin: 0; font-weight: 900; font-size: var(--h1); line-height: .95; letter-spacing: -0.05em; white-space: nowrap; }
   .hero h1 .dot { color: var(--amber); }
   .hero h1 .get { color: var(--amber); }
   .hero h1 .swap { display: inline-block; }
   .hero h1 .word { display: inline-block; will-change: transform, opacity; }
-  .lockup { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 20px; margin: clamp(14px, 2.6vh, 28px) 0 0; font-size: clamp(18px, 2.2vw, 28px); line-height: 1.2; }
+  .hero { --h1: min(11.6vw, 17vh, 132px); }
+  .lockup { display: flex; align-items: center; gap: 0 0.5em; margin: clamp(14px, 2.6vh, 28px) 0 0; font-size: calc(var(--h1) * 0.139); line-height: 1.2; white-space: nowrap; }
   .lockup .by { font-weight: 600; color: var(--white); }
-  .lockup .bar { width: 3px; height: 1.2em; background: var(--amber); }
+  .lockup .bar { flex: none; width: 0.15em; height: 1.2em; background: var(--amber); }
   .lockup .strap { font-family: var(--display); font-weight: 800; color: var(--amber); letter-spacing: -0.01em; }
   .hero .tag { margin: clamp(10px, 2vh, 20px) 0 0; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.4; color: var(--muted-on-navy); max-width: 52ch; }
   .hero .tag b { color: var(--white); font-weight: 600; }
@@ -121,6 +122,43 @@
   .proof .fig svg { width: 132px; height: 64px; letter-spacing: 0; }
   .proof p { margin: 14px 0 0; max-width: 26ch; font-size: 17px; line-height: 1.45; color: var(--ink); font-weight: 500; }
   .proof p span { display: block; margin-top: 6px; font-size: 14px; color: #4A5568; font-weight: 400; }
+
+  /* Three points: mini product visuals */
+  .proof .pts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; border-top: 0; }
+  .proof .pt { padding: 0; border: 0; }
+  .proof .pt + .pt { padding: 0; border: 0; }
+  .proof .pt h3 { margin: 20px 0 0; font-size: 22px; line-height: 1.25; letter-spacing: -0.02em; color: var(--navy); max-width: 26ch; }
+  .viz { position: relative; height: 220px; background: var(--navy); border-radius: 4px; padding: 24px; color: #fff; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: center; gap: 10px; font-size: 13px; letter-spacing: 0; }
+  .viz::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--amber); }
+  .viz-ai .bubble { border-radius: 10px; padding: 9px 12px; max-width: 88%; }
+  .viz-ai .q { align-self: flex-end; background: var(--amber); color: var(--navy); font-weight: 600; border-bottom-right-radius: 2px; }
+  .viz-ai .a { background: rgba(255,255,255,.1); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; border-bottom-left-radius: 2px; }
+  .viz-ai .ln { display: block; height: 7px; width: 100%; border-radius: 4px; background: rgba(255,255,255,.28); }
+  .viz-ai .ln.w40 { width: 34%; } .viz-ai .ln.w70 { width: 70%; }
+  .viz-ai .named { background: #fff; color: var(--navy); font-weight: 700; border-radius: 3px; padding: 2px 7px; box-shadow: 0 0 0 2px var(--amber); }
+  .viz-ai .trend { position: absolute; right: 20px; bottom: 18px; display: flex; align-items: center; gap: 8px; color: var(--amber); font-weight: 600; }
+  .viz-ai .trend svg { width: 72px; height: 26px; }
+  .viz-geo { gap: 14px; }
+  .viz-geo .cov { display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+  .viz-geo .tagc { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-on-navy); }
+  .viz-geo .meter { display: grid; grid-template-columns: 52px 1fr 30px; align-items: center; gap: 10px; }
+  .viz-geo .lab { color: var(--muted-on-navy); font-weight: 600; }
+  .viz-geo .bar { height: 12px; border-radius: 6px; background: rgba(255,255,255,.12); overflow: hidden; }
+  .viz-geo .bar i { display: block; height: 100%; background: rgba(255,255,255,.45); border-radius: 6px; }
+  .viz-geo .geo .lab { color: var(--amber); }
+  .viz-geo .geo .bar i { background: var(--amber); }
+  .viz-geo .meter b { font-family: var(--display); font-size: 22px; font-weight: 900; color: var(--amber); }
+  .viz-geo .foot { color: var(--muted-on-navy); font-size: 12px; }
+  .viz-speed { gap: 0; align-items: flex-start; }
+  .viz-speed .chip { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 4px; font-weight: 700; }
+  .viz-speed .chip small { font-weight: 500; opacity: .7; margin-left: 6px; }
+  .viz-speed .alert { background: rgba(255,255,255,.1); }
+  .viz-speed .dotp { width: 8px; height: 8px; border-radius: 50%; background: #FF6B5B; box-shadow: 0 0 0 4px rgba(255,107,91,.25); }
+  .viz-speed .path { width: 2px; height: 34px; margin-left: 22px; background: repeating-linear-gradient(var(--amber) 0 5px, transparent 5px 10px); }
+  .viz-speed .pitch { background: var(--amber); color: var(--navy); margin-left: 24px; }
+  .viz-speed .clock { position: absolute; right: 20px; top: 20px; font-family: var(--display); font-weight: 900; font-size: 28px; color: var(--amber); letter-spacing: -0.03em; }
+  @media (max-width: 860px) { .proof .pts { grid-template-columns: 1fr; } .proof .pt + .pt { border-top: 0; padding-top: 12px; } }
 
   /* By Rosely Group */
   .group { background: var(--amber); color: var(--navy); padding: clamp(64px, 9vw, 112px) 0; }
@@ -178,6 +216,8 @@
   .site-foot nav a:hover { color: var(--white); }
 
   @media (max-width: 860px) {
+    .lockup .bar { display: none; }
+    .lockup { flex-direction: column; align-items: flex-start; gap: 6px; font-size: 18px; white-space: normal; }
     .proof ul { grid-template-columns: 1fr; }
     .proof li, .proof li + li { padding: 28px 0; border-left: 0; }
     .proof li + li { border-top: 1px solid rgba(39,55,78,.25); }
@@ -188,8 +228,6 @@
   }
   @media (max-width: 560px) {
     form { grid-template-columns: 1fr; }
-    .lockup .bar { display: none; }
-    .lockup { flex-direction: column; align-items: flex-start; gap: 6px; }
     .site-foot .wrap { flex-wrap: wrap; padding-top: 28px; padding-bottom: 28px; }
     .site-foot .brand { flex-wrap: wrap; }
   }
@@ -233,8 +271,7 @@
           setTimeout(show, 250);
         })();
       </script>
-      <p class="lockup"><span class="by">by Rosely Group</span><span class="bar" aria-hidden="true"></span><span class="strap">PR Insights, Expertise and Action.</span></p>
-      <p class="tag">The <b>intelligence-led PR platform</b>, built for intelligence-led search.</p>
+      <p class="lockup"><span class="by">by Rosely Group</span><span class="bar" aria-hidden="true"></span><span class="strap">The intelligence-led PR platform, built for intelligence-led search.</span></p>
       <div class="cta"><a class="btn btn-primary" href="#more">Get your free read</a></div>
     </div>
   </section>
@@ -255,35 +292,36 @@
   <section class="proof" aria-labelledby="proof-h">
     <div class="wrap">
       <h2 id="proof-h" class="sr">What PR teams get from Ascribd</h2>
-      <ul>
-        <li>
-          <span class="fig" aria-hidden="true"><svg viewBox="0 0 132 64" fill="none">
-            <path d="M2 60 H130" stroke="#27374E" stroke-opacity=".25" stroke-width="2"/>
-            <path d="M4 54 C 26 50, 36 42, 54 40 S 84 28, 98 20 S 118 8, 126 6" stroke="#B45309" stroke-width="4" stroke-linecap="round"/>
-            <circle cx="126" cy="6" r="5" fill="#B45309"/>
-          </svg></span>
-          <p>Increase AI visibility and shape how your business is described</p>
+      <ul class="pts">
+        <li class="pt">
+          <div class="viz viz-ai" aria-hidden="true">
+            <div class="bubble q">Who are the best firms for this?</div>
+            <div class="bubble a">
+              <span class="ln"></span>
+              <span class="named">Your business</span><span class="ln w40"></span>
+              <span class="ln w70"></span>
+            </div>
+            <div class="trend"><svg viewBox="0 0 90 32" fill="none"><path d="M2 28 C 18 26, 26 20, 38 18 S 60 10, 70 7 S 82 4, 88 3" stroke="#FBC16A" stroke-width="3" stroke-linecap="round"/></svg><span>AI visibility</span></div>
+          </div>
+          <h3>Increase AI visibility and shape how your business is described</h3>
         </li>
-        <li>
-          <span class="fig" aria-hidden="true"><svg viewBox="0 0 132 64" fill="none">
-            <path d="M2 62 H130" stroke="#27374E" stroke-opacity=".25" stroke-width="2"/>
-            <rect x="10" y="30" width="30" height="31" fill="#27374E" fill-opacity=".3"/>
-            <rect x="48" y="8" width="30" height="53" fill="#B45309"/>
-            <text x="25" y="24" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="600" letter-spacing="0.5" fill="#27374E">REACH</text>
-            <text x="63" y="22" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="0.5" fill="#FFFFFF">GEO</text>
-          </svg></span>
-          <p>Measure PR not just by reach, but by GEO</p>
+        <li class="pt">
+          <div class="viz viz-geo" aria-hidden="true">
+            <div class="cov"><span class="pub">Trade title</span><span class="tagc">Coverage</span></div>
+            <div class="meter"><span class="lab">Reach</span><span class="bar"><i style="width:46%"></i></span></div>
+            <div class="meter geo"><span class="lab">GEO</span><span class="bar"><i style="width:88%"></i></span><b>88</b></div>
+            <div class="foot">How often AI cites this outlet</div>
+          </div>
+          <h3>Measure PR not just by reach, but by GEO</h3>
         </li>
-        <li>
-          <span class="fig" aria-hidden="true"><svg viewBox="0 0 132 64" fill="none">
-            <circle cx="16" cy="32" r="13" stroke="#27374E" stroke-width="3"/>
-            <path d="M16 25 V33" stroke="#27374E" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="16" cy="38.5" r="2" fill="#27374E"/>
-            <path d="M34 32 H84" stroke="#B45309" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
-            <path d="M92 32 L126 16 L114 50 L106 37 Z" fill="#B45309"/>
-            <path d="M106 37 L126 16" stroke="#FFFFFF" stroke-width="2"/>
-          </svg></span>
-          <p>From news alert to pitch in minutes</p>
+        <li class="pt">
+          <div class="viz viz-speed" aria-hidden="true">
+            <div class="chip alert"><span class="dotp"></span>News alert<small>09:02</small></div>
+            <div class="path"></div>
+            <div class="chip pitch">Pitch ready to send<small>09:06</small></div>
+            <div class="clock">4 min</div>
+          </div>
+          <h3>From news alert to pitch in minutes</h3>
         </li>
       </ul>
     </div>
