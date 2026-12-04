@@ -74,13 +74,11 @@
   .btn-navy:hover { background: var(--navy-2); }
   .btn-small { height: 40px; padding: 0 18px; font-size: 14px; }
 
-  /* The page doesn't scroll: header and hero stay put, the rest scrolls up beneath them. */
-  html, body { height: 100%; overflow: hidden; }
-  body { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100dvh; }
-  .stage { position: relative; z-index: 2; background: var(--navy); color: var(--text-on-navy); border-bottom: 4px solid var(--amber); }
-  .scroller { position: relative; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scroll-behavior: smooth;
-    scrollbar-width: thin; scrollbar-color: rgba(39,55,78,.35) transparent; }
-  @media (prefers-reduced-motion: reduce) { .scroller { scroll-behavior: auto; } }
+  /* Normal scrolling page: the hero scrolls away; a slim header stays pinned at the top. */
+  .stage { background: var(--navy); color: var(--text-on-navy); border-bottom: 4px solid var(--amber); }
+  .site-head { position: sticky; top: 0; z-index: 5; background: var(--navy); color: var(--text-on-navy); box-shadow: 0 1px 0 rgba(255,255,255,.14); }
+  .scroller { position: relative; }
+  section[id] { scroll-margin-top: 96px; }
 
   /* Header */
   .site-head .wrap { display: flex; align-items: center; justify-content: space-between; height: 84px; }
@@ -197,7 +195,6 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="stage">
 <header class="site-head">
   <div class="wrap">
     <a class="logo" href="/" aria-label="Ascribd home"><img src="assets/wordmark-white.png" alt="Ascribd, the PR intelligence platform" width="800" height="156"></a>
@@ -207,6 +204,8 @@
     </nav>
   </div>
 </header>
+
+<div class="stage">
 
   <section class="hero" aria-labelledby="hero-h">
     <div class="wrap">
