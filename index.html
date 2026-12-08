@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ascribd by Rosely Group | Take control of how AI sees your business</title>
-<meta name="description" content="Ascribd shows you what ChatGPT, Gemini and Perplexity say about your business, finds the media they trust, and gives your team the PR to change the answer. The intelligence-led PR platform by Rosely Group.">
+<meta name="description" content="Ascribd shows you what ChatGPT, Gemini and Perplexity say about your business and finds the media they trust. Senior PR people guide your team to change the answer. The intelligence-led PR platform by Rosely Group.">
 <meta name="keywords" content="PR intelligence platform, PR software, public relations software, earned media, media opportunities, share of voice, AI visibility, generative engine optimisation, GEO, PR for financial services, fintech PR, legal PR, law firm PR, insurance PR, professional services PR, B2B PR">
 <link rel="canonical" href="https://www.ascribd.ai/">
 <meta name="theme-color" content="#27374E">
@@ -24,7 +24,7 @@
 {"@context":"https://schema.org","@graph":[
  {"@type":"Organization","@id":"https://www.ascribd.ai/#org","name":"Ascribd","legalName":"Westworld PR Ltd","url":"https://www.ascribd.ai/","logo":"https://www.ascribd.ai/assets/icon-512.png","email":"liam@ascribd.ai","areaServed":"GB","parentOrganization":{"@type":"Organization","name":"Rosely Group","url":"https://www.roselygroup.com/"}},
  {"@type":"SoftwareApplication","name":"Ascribd","url":"https://www.ascribd.ai/","applicationCategory":"BusinessApplication","applicationSubCategory":"PR intelligence platform","operatingSystem":"Web","publisher":{"@id":"https://www.ascribd.ai/#org"},
-  "description":"The intelligence-led PR platform by Rosely Group: see what AI assistants say about your business, find the media they trust, and get the pitches and content to change the answer.",
+  "description":"The intelligence-led PR platform by Rosely Group: see what AI assistants say about your business, find the media they trust, and change the answer with guidance from senior PR people.",
   "audience":{"@type":"BusinessAudience","audienceType":"In-house communications and PR teams"}}
 ]}
 </script>
@@ -199,6 +199,27 @@
   }
   /* Phones: stacked */
   @media (max-width: 600px) { .proof .pts { grid-template-columns: 1fr; } .proof .pts > .card { min-height: 0; padding: 28px 22px 24px; } .card .panel { margin-top: 28px; } }
+  /* Guided: how Ascribd works with you */
+  .guided { padding: 0 0 clamp(64px, 9vw, 112px); }
+  .guided .head { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 6vw, 96px); align-items: end; margin-bottom: clamp(32px, 4vw, 48px); }
+  .guided h2 { color: var(--navy); text-wrap: balance; }
+  .guided .head p { margin: 0; max-width: 52ch; font-size: clamp(18px, 1.5vw, 20px); line-height: 1.5; color: var(--ink); }
+  .guided ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 3px solid var(--navy); counter-reset: step; }
+  .guided li { padding: 32px 32px 0 0; counter-increment: step; }
+  .guided li + li { padding-left: 32px; border-left: 1px solid rgba(39,55,78,.25); }
+  .guided li::before { content: "0" counter(step); display: block; font-family: var(--display); font-weight: 900; font-size: 40px; line-height: 1; letter-spacing: -0.04em; color: var(--amber-ink); }
+  .guided h3 { margin: 16px 0 0; font-size: 23px; line-height: 1.2; letter-spacing: -0.02em; color: var(--navy); }
+  .guided li p { margin: 10px 0 0; max-width: 34ch; font-size: 16px; line-height: 1.55; color: var(--ink); }
+  .guided .note { margin: clamp(32px, 4vw, 44px) 0 0; font-family: var(--display); font-weight: 800; font-size: clamp(20px, 2vw, 26px); line-height: 1.3; letter-spacing: -0.015em; color: var(--navy); }
+  .guided .note { text-wrap: balance; }
+  .guided .note span { color: var(--amber-ink); }
+  @media (max-width: 860px) {
+    .guided .head { grid-template-columns: 1fr; }
+    .guided ol { grid-template-columns: 1fr; }
+    .guided li, .guided li + li { padding: 28px 0; border-left: 0; }
+    .guided li + li { border-top: 1px solid rgba(39,55,78,.25); }
+  }
+
   /* By Rosely Group */
   .group { background: var(--amber); color: var(--navy); padding: clamp(64px, 9vw, 112px) 0; }
   .group .wrap { display: grid; grid-template-columns: auto 1fr; gap: clamp(28px, 5vw, 72px); align-items: start; }
@@ -281,7 +302,7 @@
   <div class="wrap">
     <a class="logo" href="/" aria-label="Ascribd home"><img src="assets/wordmark-white.png" alt="Ascribd, the PR intelligence platform" width="800" height="156"></a>
     <nav aria-label="Main">
-      <a class="plain" href="https://dashboard.ascribd.ai/signin">Sign in</a>
+      <a class="plain" href="https://dashboard.ascribd.ai/signin">Client sign in</a>
       <a class="btn btn-primary btn-small" href="#more">Free read</a>
     </nav>
   </div>
@@ -313,7 +334,7 @@
         })();
       </script>
       <p class="lockup"><span class="by">by Rosely Group</span><span class="bar" aria-hidden="true"></span><span class="strap">Take control of how AI sees your business.</span></p>
-      <p class="sub">AI assistants now decide who gets recommended. Ascribd shows you what they say about you, then gives your team the PR to change it.</p>
+      <p class="sub">AI assistants now decide who gets recommended. Ascribd’s technology shows you what they say about you. Our senior PR people guide you to change it.</p>
       <div class="cta"><a class="btn btn-primary" href="#more">Get your free read</a></div>
     </div>
   </section>
@@ -329,9 +350,9 @@
         <ul class="ticks">
           <li><b>See</b> what AI says about you and your competitors, question by question.</li>
           <li><b>Find</b> the journalists and outlets AI actually cites in your sector.</li>
-          <li><b>Act</b> with pitches, comment and content ready to send, checked by PR experts.</li>
+          <li><b>Act</b> on the right stories, with angles and pitches shaped to standards set by senior PR people.</li>
         </ul>
-        <p class="built">Most GEO tools give you a score. Ascribd gives you the PR that moves it: built by expert PR teams, with every piece of coverage measured by its effect on AI.</p>
+        <p class="built">Most GEO tools hand you a score and a login. Ascribd comes with people who know PR: they set it up around your goals, tune it as you go and help you turn intelligence into coverage that moves AI.</p>
       </div>
     </div>
   </section>
@@ -384,6 +405,30 @@
     </div>
   </section>
 
+  <section class="guided" aria-labelledby="guided-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="guided-h">Smart technology. Senior people.</h2>
+        <p>Ascribd isn’t a login you’re left to figure out. Experienced PR people set it up with you, keep it sharp and help your team get the most from it.</p>
+      </div>
+      <ol>
+        <li>
+          <h3>Set up around you</h3>
+          <p>We map your goals, competitors, spokespeople and the questions buyers ask AI, then tune Ascribd to watch what matters to you.</p>
+        </li>
+        <li>
+          <h3>Watching around the clock</h3>
+          <p>The platform tracks news, regulation, policy, socials and AI answers, and flags the moments worth acting on.</p>
+        </li>
+        <li>
+          <h3>Guided as you go</h3>
+          <p>Regular reviews of what moved and why, with clear steers on where to pitch next. Need more hands? Expert help is there when you want it.</p>
+        </li>
+      </ol>
+      <p class="note">No retainers. No timesheets. <span>Great technology, with real PR experience behind it.</span></p>
+    </div>
+  </section>
+
   <section class="group" aria-labelledby="group-h">
     <div class="wrap">
       <img class="mark" src="assets/rg-mark-navy.png" alt="" width="120" height="163">
@@ -422,7 +467,7 @@
     <div class="wrap">
       <div class="copy">
         <h2 id="more-h">See where you stand.</h2>
-        <p>Leave your details and we’ll send you a free AI visibility read: what ChatGPT, Gemini and Perplexity say about you and your competitors, the outlets they rely on, and where PR could change the answer. No obligation, and it’s yours to keep.</p>
+        <p>Leave your details and one of our PR team will take you through a free AI visibility read: what ChatGPT, Gemini and Perplexity say about you and your competitors, the outlets they rely on, and where PR could change the answer. No obligation, and it’s yours to keep.</p>
         <p class="for">For in-house communications and PR teams in financial services, fintech, insurance, legal and professional services.</p>
       </div>
       <div id="form-area">
@@ -457,7 +502,7 @@
   <div class="wrap sig"><p>Intelligence-led PR, for intelligence-led search.</p></div>
   <div class="wrap">
     <div class="brand"><img class="wm" src="assets/wordmark-white.png" alt="Ascribd" width="800" height="156"><a class="part" href="https://www.roselygroup.com/" rel="noopener"><img src="assets/rg-mark-white.png" alt="" width="120" height="163">by Rosely Group</a></div>
-    <nav aria-label="Footer"><a href="https://dashboard.ascribd.ai/signin">Sign in</a><a href="/privacy/journalists">Journalists’ privacy</a></nav>
+    <nav aria-label="Footer"><a href="https://dashboard.ascribd.ai/signin">Client sign in</a><a href="/privacy/journalists">Journalists’ privacy</a></nav>
     <span>© 2026 Westworld PR Ltd, trading as Ascribd</span>
   </div>
 </footer>
@@ -487,7 +532,7 @@
       }).then(function (r) {
         if (!r.ok) throw new Error(r.status);
         var area = document.getElementById('form-area');
-        area.innerHTML = '<div class="done" tabindex="-1"><h3>Thanks, ' + name.replace(/[<>&"]/g, '') + '.</h3><p>We’ll be in touch shortly with your free AI visibility read.</p></div>';
+        area.innerHTML = '<div class="done" tabindex="-1"><h3>Thanks, ' + name.replace(/[<>&"]/g, '') + '.</h3><p>One of our PR team will be in touch shortly to take you through your free AI visibility read.</p></div>';
         area.firstChild.focus();
       }).catch(function () {
         button.disabled = false;
