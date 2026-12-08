@@ -208,16 +208,16 @@
   .guided li { padding: 32px 32px 0 0; counter-increment: step; }
   .guided li + li { padding-left: 32px; border-left: 1px solid rgba(39,55,78,.25); }
   .guided li::before { content: "0" counter(step); display: block; font-family: var(--display); font-weight: 900; font-size: 40px; line-height: 1; letter-spacing: -0.04em; color: var(--amber-ink); }
-  .guided h3 { margin: 16px 0 0; font-size: 23px; line-height: 1.2; letter-spacing: -0.02em; color: var(--navy); }
-  .guided li p { margin: 10px 0 0; max-width: 34ch; font-size: 16px; line-height: 1.55; color: var(--ink); }
+  .guided h3 { margin: 16px 0 0; white-space: nowrap; font-size: 23px; line-height: 1.2; letter-spacing: -0.02em; color: var(--navy); }
+  .guided li p { margin: 10px 0 0; max-width: 36ch; text-wrap: pretty; font-size: 16px; line-height: 1.55; color: var(--ink); }
   .guided .note { margin: clamp(32px, 4vw, 44px) 0 0; font-family: var(--display); font-weight: 800; font-size: clamp(20px, 2vw, 26px); line-height: 1.3; letter-spacing: -0.015em; color: var(--navy); }
-  .guided .note { text-wrap: balance; }
-  .guided .note span { color: var(--amber-ink); }
+  .guided .note span { display: block; color: var(--amber-ink); }
   @media (max-width: 860px) {
     .guided .head { grid-template-columns: 1fr; }
     .guided ol { grid-template-columns: 1fr; }
     .guided li, .guided li + li { padding: 28px 0; border-left: 0; }
     .guided li + li { border-top: 1px solid rgba(39,55,78,.25); }
+    .guided h3 { white-space: normal; }
   }
 
   /* By Rosely Group */
@@ -417,8 +417,8 @@
           <p>We map your goals, competitors, spokespeople and the questions buyers ask AI, then tune Ascribd to watch what matters to you.</p>
         </li>
         <li>
-          <h3>Watching around the clock</h3>
-          <p>The platform tracks news, regulation, policy, socials and AI answers, and flags the moments worth acting on.</p>
+          <h3>Always plugged in</h3>
+          <p>Ascribd plugs into the news, policy, regulation, socials and the metrics that matter to your business, and flags the moments worth acting on.</p>
         </li>
         <li>
           <h3>Guided as you go</h3>
